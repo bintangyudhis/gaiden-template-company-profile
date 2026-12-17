@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arunika Konsultan, template company profile konsultan korporat</title>
+<meta name="description" content="Template company profile konsultan korporat.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{ink:'#14213d',paper:'#ffffff',accent:'#b45309',muted:'#475569'},fontFamily:{sans:['Inter', 'system-ui','sans-serif'],display:['Georgia','Georgia','serif']}}}}</script>
+<style>
+html{scroll-behavior:smooth} body{overflow-x:clip}
+:focus-visible{outline:3px solid #b45309;outline-offset:3px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.tampil{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} .reveal{opacity:1;transform:none;transition:none} *{animation:none!important;transition:none!important}}
+@media print{header,footer,.tanpa-cetak{display:none} body{background:#fff;color:#000}}
+</style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<a href="#isi" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-accent focus:text-white focus:px-4 focus:py-2">Lewati ke isi</a>
+<header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-ink/10">
+<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
+<a href="#atas" class="font-display text-xl font-bold tracking-tight">Arunika Konsultan</a>
+<nav aria-label="Navigasi utama" class="flex flex-wrap gap-x-5 text-sm"><a class="py-2 hover:underline underline-offset-4" href="#tentang">Tentang</a><a class="py-2 hover:underline underline-offset-4" href="#layanan">Layanan</a><a class="py-2 hover:underline underline-offset-4" href="#proyek">Proyek</a><a class="py-2 hover:underline underline-offset-4" href="#tim">Tim</a><a class="py-2 hover:underline underline-offset-4" href="#faq">FAQ</a></nav>
+<a href="#kontak" class="bg-ink text-paper px-4 py-2 text-sm font-semibold">Hubungi kami</a>
+</div></header>
+<main id="isi">
+<p class="tanpa-cetak bg-accent px-5 py-2 text-center text-sm font-medium text-white">Template contoh. Nama perusahaan, angka, foto, dan testimoni di halaman ini fiktif dan wajib diganti sebelum dipakai.</p>
+
+<section id="atas" class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2">
+<div><p class="text-sm font-semibold uppercase tracking-widest text-accent">Konsultan manajemen, contoh fiktif</p>
+<h1 class="font-display mt-4 text-5xl font-bold leading-[1.05] md:text-6xl">Keputusan bisnis yang bisa dipertanggungjawabkan.</h1>
+<p class="mt-5 max-w-xl text-lg text-muted">Kami membantu pemilik dan direksi membaca angka, menyusun prioritas, dan menjalankan perubahan tanpa mengorbankan operasi harian.</p>
+<div class="mt-8 flex flex-wrap gap-3"><a href="#kontak" class="bg-accent px-6 py-3 font-semibold text-white">Diskusikan kebutuhan</a><a href="#layanan" class="border border-ink/30 px-6 py-3 font-semibold">Lihat layanan</a></div></div>
+<img src="https://picsum.photos/seed/arunika-hero/1000/800" alt="Foto contoh Arunika Konsultan, ganti dengan foto perusahaan Anda" width="1000" height="800" class="w-full object-cover">
+</section>
+<section id="tentang" class="border-y border-ink/10"><div class="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-3">
+<h2 class="font-display text-4xl font-bold">Tentang Arunika</h2>
+<div class="space-y-4 text-muted md:col-span-2"><p>Arunika Konsultan adalah perusahaan contoh untuk template ini. Ganti nama, sejarah, dan wilayah layanan dengan data perusahaan Anda.</p><p>Paragraf kedua contoh. Tulis sejarah singkat, wilayah layanan, dan cara perusahaan Anda bekerja. Hindari angka yang belum bisa dibuktikan.</p></div>
+</div></section>
+</main>
+<script>
+// Animasi muncul saat section masuk layar. Tanpa JS, isi tetap terbaca karena
+// class reveal hanya ditambah dari sini.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {{
+  const io = new IntersectionObserver((es) => es.forEach(e => {{ if (e.isIntersecting) {{ e.target.classList.add('tampil'); io.unobserve(e.target); }} }}), {{threshold: 0.12}});
+  document.querySelectorAll('section, article').forEach(el => {{ el.classList.add('reveal'); io.observe(el); }});
+}}
+// Formulir contoh: tidak mengirim apa pun. Hubungkan ke Formspree, Netlify
+// Forms, atau API sendiri seperti dijelaskan di README.
+document.querySelectorAll('form[data-contoh]').forEach(f => f.addEventListener('submit', e => {{
+  e.preventDefault();
+  const p = f.querySelector('[data-pesan]'); if (p) p.textContent = 'Formulir contoh ini belum terhubung. Lihat README untuk menghubungkannya.';
+}}));
+</script>
+</body>
+</html>
