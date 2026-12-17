@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Gaiden, template company profile studio desain</title>
+<meta name="description" content="Template company profile studio desain hitam putih plus violet.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{ink:'#0a0a0a',paper:'#ffffff',accent:'#6d28d9',muted:'#525252'},fontFamily:{sans:['Inter', 'system-ui','sans-serif'],display:['Inter','Georgia','serif']}}}}</script>
+<style>
+html{scroll-behavior:smooth} body{overflow-x:clip}
+:focus-visible{outline:3px solid #6d28d9;outline-offset:3px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.tampil{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} .reveal{opacity:1;transform:none;transition:none} *{animation:none!important;transition:none!important}}
+@media print{header,footer,.tanpa-cetak{display:none} body{background:#fff;color:#000}}
+</style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<a href="#isi" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-accent focus:text-white focus:px-4 focus:py-2">Lewati ke isi</a>
+<header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-ink/10">
+<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
+<a href="#atas" class="font-display text-xl font-bold tracking-tight">Studio Gaiden</a>
+<nav aria-label="Navigasi utama" class="flex flex-wrap gap-x-5 text-sm"><a class="py-2 hover:underline underline-offset-4" href="#karya">Karya</a><a class="py-2 hover:underline underline-offset-4" href="#layanan">Layanan</a><a class="py-2 hover:underline underline-offset-4" href="#proses">Proses</a><a class="py-2 hover:underline underline-offset-4" href="#tim">Tim</a><a class="py-2 hover:underline underline-offset-4" href="#jurnal">Jurnal</a></nav>
+<a href="#kontak" class="bg-ink text-paper px-4 py-2 text-sm font-semibold">Hubungi kami</a>
+</div></header>
+<main id="isi">
+<p class="tanpa-cetak bg-accent px-5 py-2 text-center text-sm font-medium text-white">Template contoh. Nama perusahaan, angka, foto, dan testimoni di halaman ini fiktif dan wajib diganti sebelum dipakai.</p>
+
+<section id="atas" class="mx-auto max-w-6xl px-5 pb-16 pt-10">
+<p class="text-sm font-semibold uppercase tracking-widest text-accent">Studio desain dan merek, contoh fiktif</p>
+<h1 class="font-display text-[clamp(4.5rem,18vw,15rem)] font-black leading-[0.85] tracking-tighter">HALO.</h1>
+<p class="mt-6 max-w-2xl text-xl">Kami membantu perusahaan terlihat jelas dan diingat. Identitas visual, situs web, dan materi kampanye yang dikerjakan satu tim kecil dari awal sampai rilis.</p>
+</section>
+<section class="bg-ink text-paper"><div class="mx-auto max-w-6xl px-5 py-16">
+<h2 class="font-display max-w-4xl text-4xl font-bold leading-tight md:text-6xl">Merek yang baik bukan yang paling ramai. Merek yang baik yang paling mudah dijelaskan.</h2>
+<p class="mt-6 max-w-2xl opacity-80">Statement contoh ini tempat menulis posisi perusahaan Anda dalam satu atau dua kalimat. Ganti dengan kalimat Anda sendiri, bukan klaim klien.</p>
+</div></section>
+</main>
+<script>
+// Animasi muncul saat section masuk layar. Tanpa JS, isi tetap terbaca karena
+// class reveal hanya ditambah dari sini.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {{
+  const io = new IntersectionObserver((es) => es.forEach(e => {{ if (e.isIntersecting) {{ e.target.classList.add('tampil'); io.unobserve(e.target); }} }}), {{threshold: 0.12}});
+  document.querySelectorAll('section, article').forEach(el => {{ el.classList.add('reveal'); io.observe(el); }});
+}}
+// Formulir contoh: tidak mengirim apa pun. Hubungkan ke Formspree, Netlify
+// Forms, atau API sendiri seperti dijelaskan di README.
+document.querySelectorAll('form[data-contoh]').forEach(f => f.addEventListener('submit', e => {{
+  e.preventDefault();
+  const p = f.querySelector('[data-pesan]'); if (p) p.textContent = 'Formulir contoh ini belum terhubung. Lihat README untuk menghubungkannya.';
+}}));
+</script>
+</body>
+</html>
